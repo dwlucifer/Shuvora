@@ -12,12 +12,12 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Extract SHUVORA Project ZIP
+      - name: Extract Latest SHUVORA Project ZIP
         run: |
-          if [ -f "SHUVORA_v2_Android_APK_Project.zip" ]; then
-            unzip -o SHUVORA_v2_Android_APK_Project.zip -x ".github/*"
-          elif [ -f "Shubham_v2_Android_APK_Project.zip" ]; then
-            unzip -o Shubham_v2_Android_APK_Project.zip -x ".github/*"
+          if [ -f "SHUVORA_v2_Android_APK_Project (1).zip" ]; then
+            unzip -o "SHUVORA_v2_Android_APK_Project (1).zip" -x ".github/*"
+          elif [ -f "SHUVORA_v2_Android_APK_Project.zip" ]; then
+            unzip -o "SHUVORA_v2_Android_APK_Project.zip" -x ".github/*"
           fi
 
       - name: Locate Gradle Root
