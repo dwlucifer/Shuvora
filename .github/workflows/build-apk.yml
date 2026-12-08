@@ -12,7 +12,7 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Auto-Extract Project ZIP (if present)
+      - name: Extract SHUVORA Project ZIP
         run: |
           if [ -f "SHUVORA_v2_Android_APK_Project.zip" ]; then
             unzip -o SHUVORA_v2_Android_APK_Project.zip -x ".github/*"
@@ -43,36 +43,11 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Build Signed Release APK (when SIGNING_KEY secret is set)
-        if: ${{ secrets.SIGNING_KEY != '' }}
-        working-directory: ${{ steps.root.outputs.dir }}
-        run: gradle assembleRelease
-
-      - name: Sign Release APK
-        if: ${{ secrets.SIGNING_KEY != '' }}
-        id: sign_app
-        uses: r0adkll/sign-android-release@v1
-        with:
-          releaseDirectory: ${{ steps.root.outputs.dir }}/app/build/outputs/apk/release
-          signingKeyBase64: ${{ secrets.SIGNING_KEY }}
-          alias: ${{ secrets.KEY_ALIAS }}
-          keyStorePassword: ${{ secrets.STORE_PASSWORD }}
-          keyPassword: ${{ secrets.KEY_PASSWORD }}
-
-      - name: Upload Signed Release APK
-        if: ${{ secrets.SIGNING_KEY != '' }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: SHUVORA-v2.0-Release-Signed-APK
-          path: ${{ steps.sign_app.outputs.signedReleaseFile }}
-
-      - name: Build Debug APK (fallback when SIGNING_KEY is not set yet)
-        if: ${{ secrets.SIGNING_KEY == '' }}
+      - name: Build SHUVORA V2.0 APK
         working-directory: ${{ steps.root.outputs.dir }}
         run: gradle assembleDebug
 
-      - name: Upload Debug APK
-        if: ${{ secrets.SIGNING_KEY == '' }}
+      - name: Upload SHUVORA V2.0 APK
         uses: actions/upload-artifact@v4
         with:
           name: SHUVORA-v2.0-APK
