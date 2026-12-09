@@ -14,14 +14,12 @@ jobs:
 
       - name: Auto-Extract Project ZIP
         run: |
-          if [ -f "SHUVORA_v2_3_Android_APK_Project.zip" ]; then
+          if [ -f "SHUVORA_v2_3_Fixed_APK_Project.zip" ]; then
+            unzip -o SHUVORA_v2_3_Fixed_APK_Project.zip -x ".github/*"
+          elif [ -f "SHUVORA_v2_3_Android_APK_Project.zip" ]; then
             unzip -o SHUVORA_v2_3_Android_APK_Project.zip -x ".github/*"
           elif [ -f "SHUVORA_v2_2_Android_APK_Project.zip" ]; then
             unzip -o SHUVORA_v2_2_Android_APK_Project.zip -x ".github/*"
-          elif [ -f "SHUVORA_v2_1_Android_APK_Project.zip" ]; then
-            unzip -o SHUVORA_v2_1_Android_APK_Project.zip -x ".github/*"
-          elif [ -f "SHUVORA_v2_Android_APK_Project.zip" ]; then
-            unzip -o SHUVORA_v2_Android_APK_Project.zip -x ".github/*"
           fi
 
       - name: Locate Gradle Root
