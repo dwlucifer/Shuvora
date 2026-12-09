@@ -1,4 +1,4 @@
-name: Build SHUVORA V2.1 APK
+name: Build SHUVORA V2.2 APK
 
 on:
   push:
@@ -14,7 +14,9 @@ jobs:
 
       - name: Auto-Extract Project ZIP
         run: |
-          if [ -f "SHUVORA_v2_1_Android_APK_Project.zip" ]; then
+          if [ -f "SHUVORA_v2_2_Android_APK_Project.zip" ]; then
+            unzip -o SHUVORA_v2_2_Android_APK_Project.zip -x ".github/*"
+          elif [ -f "SHUVORA_v2_1_Android_APK_Project.zip" ]; then
             unzip -o SHUVORA_v2_1_Android_APK_Project.zip -x ".github/*"
           elif [ -f "SHUVORA_v2_Android_APK_Project.zip" ]; then
             unzip -o SHUVORA_v2_Android_APK_Project.zip -x ".github/*"
@@ -43,6 +45,18 @@ jobs:
         with:
           gradle-version: '8.7'
 
+      - name: Restore Fixed Signing Keystore
+        env:
+          SIGNING_KEY_B64: ${{ secrets.SIGNING_KEY }}
+        run: |
+          if [ -n "$SIGNING_KEY_B64" ]; then
+            mkdir -p "$HOME/.android"
+            printf '%s' "$SIGNING_KEY_B64" | tr -d ' \n\r' | base64 -d > "$HOME/.android/debug.keystore"
+            echo "Fixed SHUVORA signing keystore restored."
+          else
+            echo "WARNING: SIGNING_KEY secret not set; falling back to default debug keystore."
+          fi
+
       - name: Build Debug APK
         working-directory: ${{ steps.root.outputs.dir }}
         run: gradle assembleDebug
@@ -50,5 +64,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: SHUVORA-v2.1-APK
+          name: SHUVORA-v2.2-APK
           path: ${{ steps.root.outputs.dir }}/app/build/outputs/apk/debug/app-debug.apk
