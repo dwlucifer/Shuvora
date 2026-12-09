@@ -1,4 +1,4 @@
-name: Build SHUVORA V2.2 APK
+name: Build SHUVORA V2.3 APK
 
 on:
   push:
@@ -14,7 +14,9 @@ jobs:
 
       - name: Auto-Extract Project ZIP
         run: |
-          if [ -f "SHUVORA_v2_2_Android_APK_Project.zip" ]; then
+          if [ -f "SHUVORA_v2_3_Android_APK_Project.zip" ]; then
+            unzip -o SHUVORA_v2_3_Android_APK_Project.zip -x ".github/*"
+          elif [ -f "SHUVORA_v2_2_Android_APK_Project.zip" ]; then
             unzip -o SHUVORA_v2_2_Android_APK_Project.zip -x ".github/*"
           elif [ -f "SHUVORA_v2_1_Android_APK_Project.zip" ]; then
             unzip -o SHUVORA_v2_1_Android_APK_Project.zip -x ".github/*"
@@ -64,5 +66,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: SHUVORA-v2.2-APK
+          name: SHUVORA-v2.3-APK
           path: ${{ steps.root.outputs.dir }}/app/build/outputs/apk/debug/app-debug.apk
